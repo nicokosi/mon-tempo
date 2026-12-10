@@ -62,20 +62,20 @@
       box-shadow: 0 0 12px var(--kitt);
       opacity: 0.1;
     }
-    #dots { display: flex; justify-content: center; gap: 12px; min-height: 20px; }
-    #dots span { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); }
+    #dots { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 20px; }
+    #dots span { flex: 0 1 16px; min-width: 0; aspect-ratio: 1; border-radius: 50%; background: var(--surface); }
     #dots span:first-child { outline: 2px solid var(--accent); outline-offset: 2px; }
     #dots span.on { background: var(--kitt); }
     #dots span.on:first-child { background: var(--accent); }
 
-    .tempo { text-align: center; }
+    .group { display: flex; flex-direction: column; gap: 12px; }
+    .readout { text-align: center; margin-bottom: 12px; }
     #bpm { font-size: 96px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
     .unit { color: var(--muted); }
     .row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; align-items: center; }
     .row button { font-size: 28px; }
     input[type=range] { width: 100%; accent-color: var(--kitt); }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    #sound { grid-column: 1 / -1; }
+    .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     select {
       background: var(--surface);
       border: 0;
@@ -95,27 +95,31 @@
   </style>
 </head>
 <body>
-  <div id="scanner" aria-hidden="true"></div>
-  <div id="dots" aria-hidden="true"></div>
-
-  <div class="tempo">
-    <div><span id="bpm">120</span></div>
-    <div class="unit">pulsations par minute</div>
+  <div class="group" aria-hidden="true">
+    <div id="scanner"></div>
+    <div id="dots"></div>
   </div>
 
-  <div class="row">
-    <button id="minus" aria-label="Ralentir">−</button>
-    <input id="bpm-range" type="range" min="30" max="250" aria-label="Tempo">
-    <button id="plus" aria-label="Accélérer">+</button>
-  </div>
-
-  <div class="row2">
-    <select id="beats" aria-label="Temps par mesure"></select>
+  <div class="group">
+    <div class="readout">
+      <div><span id="bpm">120</span></div>
+      <div class="unit">pulsations par minute</div>
+    </div>
+    <div class="row">
+      <button id="minus" aria-label="Ralentir">−</button>
+      <input id="bpm-range" type="range" min="30" max="250" aria-label="Tempo">
+      <button id="plus" aria-label="Accélérer">+</button>
+    </div>
     <button id="tap">Tap tempo</button>
-    <select id="sound" aria-label="Son"></select>
   </div>
 
-  <button id="toggle" aria-pressed="false">Start</button>
+  <div class="group">
+    <div class="row2">
+      <select id="beats" aria-label="Temps par mesure"></select>
+      <select id="sound" aria-label="Son"></select>
+    </div>
+    <button id="toggle" aria-pressed="false">Start</button>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>

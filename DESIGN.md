@@ -138,13 +138,15 @@ Near-black with two signal lights: red for the beat, amber for the first beat.
 
 ## Layout
 
-A single vertical column, `max-width: 480px`, centred, with 16px side padding and at least 24px top and bottom (more where the safe area insets need it, for the iPhone notch and home bar). Groups are spread with `justify-content: space-between` and a 24px minimum gap, so the screen always fills from top to bottom: scanner and beat dots, tempo readout, tempo row, settings grid, Start/Stop.
+A single vertical column, `max-width: 480px`, centred, with 16px side padding and at least 24px top and bottom (more where the safe area insets need it, for the iPhone notch and home bar). The column holds three groups, spread with `justify-content: space-between` and a 24px minimum gap, so the free space falls between groups, never inside one:
 
-- Tempo row: a three-column grid (64px, slider, 64px), 12px gap.
-- Settings: a two-column grid with a 12px gap (beats select, Tap tempo), the sound select spanning both columns.
-- Start/Stop is always last, in reach of the thumb.
+1. **Beat:** scanner and beat dots, 12px apart.
+2. **Tempo:** the readout (24px above the controls), the tempo row (64px, slider, 64px) and Tap tempo at full width.
+3. **Bar and start:** beats and sound selects side by side, then Start/Stop, always last and in reach of the thumb.
 
-Spacing steps are 6px (inside the scanner), 12px (between controls), 16px (page sides) and 24px (between groups).
+Inside a group, controls are 12px apart. On narrow screens the two selects stack (each needs 150px), and the beat dots shrink so 12 beats always fit on one line.
+
+Spacing steps are 6px (inside the scanner), 12px (inside a group), 16px (page sides) and 24px (minimum between groups).
 
 ## Elevation & Depth
 
