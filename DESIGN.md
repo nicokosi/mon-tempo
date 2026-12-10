@@ -131,7 +131,7 @@ Near-black with two signal lights: red for the beat, amber for the first beat.
 **Character:** One native family at three sizes, no web font to download, so the app opens instantly and offline. Hierarchy comes from size and weight, not from typefaces.
 
 ### Hierarchy
-- **Display** (700, 96px, line-height 1, tabular figures): the tempo number only. Tabular figures keep it from jumping as the value changes.
+- **Display** (700, 96px, line-height 1, tabular figures): the tempo number only. Tabular figures keep it from jumping as the value changes. On screens under 700px tall it shrinks with the height (`clamp(56px, 14vh, 96px)`) so Start/Stop stays on screen.
 - **Title** (700 for Start/Stop, 400 for − and +; 28px): the main button label and the step buttons' symbols.
 - **Body** (400, 18px, line-height 1.3): every other label, select and button.
 
@@ -150,6 +150,14 @@ Inside a group, controls are 12px apart. On narrow screens the two selects stack
 
 Spacing steps are 6px (inside the scanner), 12px (inside a group), 16px (page sides) and 24px (minimum between groups).
 
+**Short screens (under 700px tall, such as an iPhone SE):** what is read shrinks, touch targets do not. Groups are 16px apart with 8px inside, the page padding is 16px, the scanner is `clamp(32px, 7vh, 80px)`, the readout loses its margin, and Start/Stop is 72px tall. Controls stay at 56px.
+
+**Phone in landscape (under 500px tall):** two columns up to 900px wide. The beat group spans the full width at the top (scanner `clamp(40px, 14vh, 80px)`), the tempo group sits bottom left and the bar and start group bottom right, under the thumb. Side padding follows the notch (`safe-area-inset-left/right`).
+
+**Selects:** the beats select takes its natural width and the sound select the rest; under 360px wide they stack.
+
+Start/Stop never needs scrolling to reach, at any supported size (checked at 320x568, 375x667, 390x844, 667x375, 844x390, 1280x800).
+
 ## Elevation & Depth
 
 Flat. There are no shadows on surfaces; depth comes from tone: Display Black is set into Pedal Black, Control Grey sits above it. The only shadow in the system is the scanner's glow (`box-shadow: 0 0 12px` in Scanner Red), and it is light, not elevation.
@@ -166,7 +174,7 @@ Softly rounded rectangles at three radii: controls 14px, the scanner window 8px,
 ### Buttons
 Big, matte, for the thumb: flat fills, no border, no effect; you can press them without looking.
 - **Shape:** gently rounded (14px).
-- **Start:** full width, 96px tall, Scanner Red fill, Label White bold 28px label "Démarrer".
+- **Start:** full width, 96px tall (72px on short screens), Scanner Red fill, Label White bold 28px label "Démarrer".
 - **Stop (running):** same size, switches to Control Grey with Label White text "Arrêter". The label alone carries the state (no `aria-pressed`, which made screen readers announce two contradictory states).
 - **Control ("Taper le tempo"):** Control Grey, at least 56px tall, body text.
 - **Step (− / +):** 64px wide, 56px tall, 28px symbol, with "Ralentir" / "Accélérer" accessible labels. Holding one keeps stepping: by 1 after 400ms, then by 5.
@@ -186,7 +194,7 @@ One 24px circle per beat, 12px apart (down to 6px on narrow screens, where the d
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep every touch target at least 56px tall, and Start/Stop at 96px.
+- **Do** keep every touch target at least 56px tall, and Start/Stop at 96px (72px on short screens), always on screen without scrolling.
 - **Do** keep the beat display (scanner and dots) the most visible thing on screen while running.
 - **Do** keep colour for the beat: Scanner Red for each beat and for Start, Accent Amber for beat one and focus.
 - **Do** use the system font stack and tabular figures for numbers.
