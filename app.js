@@ -32,6 +32,8 @@ function paint(lit, beatInBar) {
   levels.forEach((level, i) => (levels[i] = i === lit ? 1 : level * 0.8));
   cells.forEach((cell, i) => (cell.style.opacity = 0.1 + 0.9 * levels[i]));
   [...$('dots').children].forEach((dot, i) => dot.classList.toggle('on', i === beatInBar));
+  // Amber is the beat-one colour: the scanner, read from the corner of the eye, shows the downbeat too.
+  $('scanner').classList.toggle('downbeat', beatInBar === 0);
 }
 
 function envelope(time, peak, decay) {
@@ -130,7 +132,7 @@ function start() {
   requestAnimationFrame(draw);
   $('toggle').textContent = 'Arrêter';
   $('status').textContent = '';
-  $('toggle').classList.add('running');
+  document.body.classList.add('running');
 }
 
 function stop() {
@@ -142,7 +144,7 @@ function stop() {
   levels.fill(0);
   paint(-1, -1);
   $('toggle').textContent = 'Démarrer';
-  $('toggle').classList.remove('running');
+  document.body.classList.remove('running');
 }
 
 const toggle = () => (running ? stop() : start());
