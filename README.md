@@ -7,7 +7,7 @@ K2000-style scanner light. No install, no account, no store.
 
 **[Open the app](https://nicokosi.github.io/mon-tempo/)**
 
-<img src="docs/apercu.gif" width="280" alt="Preview: the red scanner sweeps on every beat, the signature changes from 4 to 3 beats, then the tempo rises from 100 to 110">
+<img src="docs/apercu.gif" width="280" alt="Preview: the red scanner sweeps on every beat, the signature changes from 4 to 3 beats, then the tempo rises from 100 to 110 and the sound switches from bip to cowbell">
 
 Settings live in the URL (`?bpm=96&beats=3&sound=bois`), so a bookmark or a home
 screen shortcut can hold the settings for one song.
