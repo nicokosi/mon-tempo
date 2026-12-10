@@ -167,15 +167,15 @@ Softly rounded rectangles at three radii: controls 14px, the scanner window 8px,
 Big, matte, for the thumb: flat fills, no border, no effect; you can press them without looking.
 - **Shape:** gently rounded (14px).
 - **Start:** full width, 96px tall, Scanner Red fill, white bold 28px label "Start".
-- **Stop (running):** same size, switches to Control Grey with Label White text "Stop"; `aria-pressed="true"`.
+- **Stop (running):** same size, switches to Control Grey with Label White text "Stop". The label alone carries the state (no `aria-pressed`, which made screen readers announce two contradictory states).
 - **Control (Tap tempo):** Control Grey, at least 56px tall, body text.
-- **Step (− / +):** 64px wide, 56px tall, 28px symbol, with "Ralentir" / "Accélérer" accessible labels.
+- **Step (− / +):** 64px wide, 56px tall, 28px symbol, with "Ralentir" / "Accélérer" accessible labels. Holding one keeps stepping: by 1 after 400ms, then by 5.
 - **Pressed:** brightens (`filter: brightness(1.4)`) while held; there is no hover style, since the main target is touch.
 - **Focus:** 3px Accent Amber outline, 2px offset, on keyboard focus only.
 
 ### Inputs / Fields
 - **Selects (beats, sound):** same as a control button: Control Grey, 14px radius, 56px tall, 12px side padding, centred text, no border. Options read "4 temps", "Son : bip".
-- **Range slider (tempo):** native slider, full width of its column, tinted with `accent-color` Scanner Red.
+- **Range slider (tempo):** native slider, full width of its column, tinted with `accent-color` Scanner Red. Its box is 56px tall so the thin track is easy to grab.
 
 ### Scanner (signature component)
 A recessed pure black window (8px radius, 8px padding) whose height follows the screen (`clamp(48px, 9vh, 80px)`, about 76px on an iPhone) so it reads from the music stand, holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. With reduced motion, the light jumps from end to end instead of sweeping.

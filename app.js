@@ -129,7 +129,7 @@ function start() {
   timer = setInterval(schedule, TICK_MS);
   requestAnimationFrame(draw);
   $('toggle').textContent = 'Stop';
-  $('toggle').setAttribute('aria-pressed', 'true');
+  $('toggle').classList.add('running');
 }
 
 function stop() {
@@ -141,7 +141,7 @@ function stop() {
   levels.fill(0);
   paint(-1, -1);
   $('toggle').textContent = 'Start';
-  $('toggle').setAttribute('aria-pressed', 'false');
+  $('toggle').classList.remove('running');
 }
 
 const toggle = () => (running ? stop() : start());
@@ -151,8 +151,26 @@ const setBpm = (value) => {
 };
 
 $('toggle').addEventListener('click', toggle);
-$('minus').addEventListener('click', () => setBpm(bpm - 1));
-$('plus').addEventListener('click', () => setBpm(bpm + 1));
+// Hold − or + to keep stepping, by 5 after a second, so 60 → 180 needs no tapping marathon.
+function holdToStep(button, direction) {
+  let timer;
+  const release = () => clearTimeout(timer);
+  button.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    let steps = 0;
+    const step = () => {
+      setBpm(bpm + direction * (steps++ < 10 ? 1 : 5));
+      timer = setTimeout(step, steps === 1 ? 400 : 80);
+    };
+    step();
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(type, release);
+  button.addEventListener('contextmenu', (e) => e.preventDefault());
+  // A keyboard activation (Enter) has no pointerdown: detail is 0 only then.
+  button.addEventListener('click', (e) => e.detail === 0 && setBpm(bpm + direction));
+}
+holdToStep($('minus'), -1);
+holdToStep($('plus'), 1);
 $('bpm-range').addEventListener('input', (e) => setBpm(e.target.value));
 $('beats').addEventListener('change', (e) => {
   beats = clampBeats(e.target.value);
@@ -172,14 +190,21 @@ $('tap').addEventListener('click', () => {
   if (now - taps.at(-1) > 2000) taps = [];
   taps = [...taps, now].slice(-5);
   const tapped = tapTempo(taps);
-  if (tapped) setBpm(tapped);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.code === 'Space' && e.target === document.body) {
-    e.preventDefault();
-    toggle();
+  if (tapped) {
+    setBpm(tapped);
+    $('announce').textContent = `${bpm} pulsations par minute`;
   }
 });
+// Space starts and stops wherever focus is, except in a select, where it opens the list.
+// Without this, Space after clicking + or Tap tempo pressed that button again instead.
+const isToggleKey = (e) => e.code === 'Space' && e.target.tagName !== 'SELECT';
+document.addEventListener('keydown', (e) => {
+  if (!isToggleKey(e)) return;
+  e.preventDefault();
+  if (!e.repeat) toggle();
+});
+// Some browsers activate a focused button on keyup.
+document.addEventListener('keyup', (e) => isToggleKey(e) && e.preventDefault());
 // iOS suspends hidden pages: stop cleanly rather than resume out of sync.
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && running) stop();
