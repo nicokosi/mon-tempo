@@ -133,6 +133,7 @@ function start() {
   $('toggle').textContent = 'Arrêter';
   $('status').textContent = '';
   document.body.classList.add('running');
+  $('bpm-range').disabled = true; // a stray thumb on the slider must not change the tempo mid-practice
 }
 
 function stop() {
@@ -145,6 +146,7 @@ function stop() {
   paint(-1, -1);
   $('toggle').textContent = 'Démarrer';
   document.body.classList.remove('running');
+  $('bpm-range').disabled = false;
 }
 
 const toggle = () => (running ? stop() : start());

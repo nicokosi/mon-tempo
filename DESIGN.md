@@ -183,7 +183,7 @@ Big, matte, for the thumb: flat fills, no border, no effect; you can press them 
 
 ### Inputs / Fields
 - **Selects (beats, sound):** same as a control button: Control Grey, 14px radius, 56px tall, 12px side padding, centred text, no border. Options read "4 temps", "Son : bip".
-- **Range slider (tempo):** native slider, full width of its column, tinted with `accent-color` Scanner Red. Its box is 56px tall so the thin track is easy to grab.
+- **Range slider (tempo):** native slider, full width of its column, tinted with `accent-color` Scanner Red. Its box is 56px tall so the thin track is easy to grab. It is disabled (35% opacity) while the metronome runs, so a stray thumb cannot change the tempo mid-practice; − / + and Taper le tempo stay live for deliberate changes.
 
 ### Scanner (signature component)
 A recessed pure black window (8px radius, 8px padding) whose height follows the screen (`clamp(48px, 9vh, 80px)`, about 76px on an iPhone) so it reads from the music stand, holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. On the first beat of the bar the whole strip turns Accent Amber, so the downbeat reads from the corner of the eye without looking at the dots. With reduced motion, the light jumps from end to end instead of sweeping.
