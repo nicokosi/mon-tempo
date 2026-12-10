@@ -128,7 +128,8 @@ function start() {
   schedule();
   timer = setInterval(schedule, TICK_MS);
   requestAnimationFrame(draw);
-  $('toggle').textContent = 'Stop';
+  $('toggle').textContent = 'Arrêter';
+  $('status').textContent = '';
   $('toggle').classList.add('running');
 }
 
@@ -140,7 +141,7 @@ function stop() {
   wakeLock = null;
   levels.fill(0);
   paint(-1, -1);
-  $('toggle').textContent = 'Start';
+  $('toggle').textContent = 'Démarrer';
   $('toggle').classList.remove('running');
 }
 
@@ -196,7 +197,7 @@ $('tap').addEventListener('click', () => {
   }
 });
 // Space starts and stops wherever focus is, except in a select, where it opens the list.
-// Without this, Space after clicking + or Tap tempo pressed that button again instead.
+// Without this, Space after clicking + or "Taper le tempo" pressed that button again instead.
 const isToggleKey = (e) => e.code === 'Space' && e.target.tagName !== 'SELECT';
 document.addEventListener('keydown', (e) => {
   if (!isToggleKey(e)) return;
@@ -207,7 +208,10 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('keyup', (e) => isToggleKey(e) && e.preventDefault());
 // iOS suspends hidden pages: stop cleanly rather than resume out of sync.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && running) stop();
+  if (document.hidden && running) {
+    stop();
+    $('status').textContent = 'Arrêté (app en arrière-plan)';
+  }
 });
 
 render();

@@ -73,6 +73,8 @@
     .readout { text-align: center; margin-bottom: 12px; }
     #bpm { font-size: 96px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
     .unit { color: var(--muted); }
+    #status { margin: 0; text-align: center; }
+    #status:empty { display: none; }
     .row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; align-items: center; }
     .row button { font-size: 28px; }
     input[type=range] { width: 100%; height: 56px; margin: 0; accent-color: var(--kitt); }
@@ -112,7 +114,7 @@
       <input id="bpm-range" type="range" min="30" max="250" aria-label="Tempo">
       <button id="plus" aria-label="Accélérer">+</button>
     </div>
-    <button id="tap">Tap tempo</button>
+    <button id="tap">Taper le tempo</button>
   </div>
 
   <div class="group">
@@ -120,7 +122,8 @@
       <select id="beats" aria-label="Temps par mesure"></select>
       <select id="sound" aria-label="Son"></select>
     </div>
-    <button id="toggle">Start</button>
+    <p id="status" class="unit" role="status"></p>
+    <button id="toggle">Démarrer</button>
     <span id="announce" class="sr-only" aria-live="polite"></span>
   </div>
 
