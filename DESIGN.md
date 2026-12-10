@@ -188,6 +188,9 @@ Big, matte, for the thumb: flat fills, no border, no effect; you can press them 
 ### Scanner (signature component)
 A recessed pure black window (8px radius, 8px padding) whose height follows the screen (`clamp(48px, 9vh, 80px)`, about 76px on an iPhone) so it reads from the music stand, holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. On the first beat of the bar the whole strip turns Accent Amber, so the downbeat reads from the corner of the eye without looking at the dots. With reduced motion, the light jumps from end to end instead of sweeping.
 
+### Status Line
+When the metronome stops on its own (the page went to the background), "Arrêté (app en arrière-plan)" replaces "pulsations par minute" under the tempo, in the same Muted Grey, until the next start. It takes the unit's place so it adds no height and Start/Stop stays on screen; screen readers announce it (`role="status"`).
+
 ### Beat Dots
 One circle per beat, sized with the screen height (`clamp(24px, 4.5vh, 40px)`, about 38px on an iPhone), 12px apart (down to 6px on narrow screens, where the dots also shrink so 12 beats fit on one line), centred under the scanner. Unlit dots are Unlit Grey; the current beat lights Scanner Red. The first dot is always ringed in Accent Amber (2px outline, 2px offset) and lights amber.
 

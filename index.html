@@ -74,8 +74,9 @@
     .readout { text-align: center; margin-bottom: 12px; }
     #bpm { font-size: 96px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
     .unit { color: var(--muted); }
-    #status { margin: 0; text-align: center; }
-    #status:empty { display: none; }
+    /* The status line takes the unit's place, so it adds no height and Démarrer stays on screen. */
+    #status { margin: 0; }
+    #status:empty, .readout:has(#status:not(:empty)) .unit:not(#status) { display: none; }
     .row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; align-items: center; }
     .row button { font-size: 28px; }
     input[type=range] { width: 100%; height: 56px; margin: 0; border-radius: 14px; accent-color: var(--kitt); }
@@ -136,6 +137,7 @@
     <div class="readout">
       <div><span id="bpm">120</span></div>
       <div class="unit">pulsations par minute</div>
+      <p id="status" class="unit" role="status"></p>
     </div>
     <div class="row">
       <button id="minus" aria-label="Ralentir">−</button>
@@ -150,7 +152,6 @@
       <select id="beats" aria-label="Temps par mesure"></select>
       <select id="sound" aria-label="Son"></select>
     </div>
-    <p id="status" class="unit" role="status"></p>
     <button id="toggle">Démarrer</button>
     <span id="announce" class="sr-only" aria-live="polite"></span>
   </div>
