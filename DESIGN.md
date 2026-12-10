@@ -39,7 +39,7 @@ spacing:
 components:
   button-start:
     backgroundColor: "{colors.scanner-red}"
-    textColor: "#ffffff"
+    textColor: "{colors.label-white}"
     typography: "{typography.title}"
     rounded: "{rounded.control}"
     height: "96px"
@@ -166,7 +166,7 @@ Softly rounded rectangles at three radii: controls 14px, the scanner window 8px,
 ### Buttons
 Big, matte, for the thumb: flat fills, no border, no effect; you can press them without looking.
 - **Shape:** gently rounded (14px).
-- **Start:** full width, 96px tall, Scanner Red fill, white bold 28px label "Démarrer".
+- **Start:** full width, 96px tall, Scanner Red fill, Label White bold 28px label "Démarrer".
 - **Stop (running):** same size, switches to Control Grey with Label White text "Arrêter". The label alone carries the state (no `aria-pressed`, which made screen readers announce two contradictory states).
 - **Control ("Taper le tempo"):** Control Grey, at least 56px tall, body text.
 - **Step (− / +):** 64px wide, 56px tall, 28px symbol, with "Ralentir" / "Accélérer" accessible labels. Holding one keeps stepping: by 1 after 400ms, then by 5.
