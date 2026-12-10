@@ -7,6 +7,7 @@ colors:
   pedal-black: "#0b0b0d"
   display-black: "#000000"
   control-grey: "#1c1c21"
+  unlit-grey: "#3a3a42"
   label-white: "#f2f2f2"
   muted-grey: "#8a8a92"
 typography:
@@ -71,8 +72,8 @@ components:
   scanner:
     backgroundColor: "{colors.display-black}"
     rounded: "{rounded.display}"
-    padding: "6px"
-    height: "28px"
+    padding: "8px"
+    height: "clamp(48px, 9vh, 80px)"
 ---
 
 # Design System: Mon tempo
@@ -112,7 +113,8 @@ Near-black with two signal lights: red for the beat, amber for the first beat.
 ### Neutral
 - **Pedal Black** (`pedal-black`): the page background, the theme colour and the home screen splash.
 - **Display Black** (`display-black`): pure black behind the scanner, a recessed display window set into the pedal.
-- **Control Grey** (`control-grey`): every button and select at rest, the Stop state, unlit beat dots.
+- **Control Grey** (`control-grey`): every button and select at rest, the Stop state.
+- **Unlit Grey** (`unlit-grey`): unlit beat dots, light enough to count the bar from the music stand.
 - **Label White** (`label-white`): all text and symbols.
 - **Muted Grey** (`muted-grey`): the "pulsations par minute" unit under the tempo; secondary text only.
 
@@ -176,15 +178,16 @@ Big, matte, for the thumb: flat fills, no border, no effect; you can press them 
 - **Range slider (tempo):** native slider, full width of its column, tinted with `accent-color` Scanner Red.
 
 ### Scanner (signature component)
-A recessed pure black window (28px tall, 8px radius, 6px padding) holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. With reduced motion, the light jumps from end to end instead of sweeping.
+A recessed pure black window (8px radius, 8px padding) whose height follows the screen (`clamp(48px, 9vh, 80px)`, about 76px on an iPhone) so it reads from the music stand, holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. With reduced motion, the light jumps from end to end instead of sweeping.
 
 ### Beat Dots
-One 16px circle per beat, 12px apart, centred under the scanner. Unlit dots are Control Grey; the current beat lights Scanner Red. The first dot is always ringed in Accent Amber (2px outline, 2px offset) and lights amber.
+One 24px circle per beat, 12px apart (down to 6px on narrow screens, where the dots also shrink so 12 beats fit on one line), centred under the scanner. Unlit dots are Unlit Grey; the current beat lights Scanner Red. The first dot is always ringed in Accent Amber (2px outline, 2px offset) and lights amber.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep every touch target at least 56px tall, and Start/Stop at 96px.
+- **Do** keep the beat display (scanner and dots) the most visible thing on screen while running.
 - **Do** keep colour for the beat: Scanner Red for each beat and for Start, Accent Amber for beat one and focus.
 - **Do** use the system font stack and tabular figures for numbers.
 - **Do** keep the single column under 480px with Start/Stop at the bottom.
