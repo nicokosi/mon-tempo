@@ -10,9 +10,12 @@ K2000-style scanner light. No install, no account, no store.
 <img src="docs/apercu.gif" width="280" alt="Preview: the scanner sweeps on every beat, red and amber on the first beat of the bar, the signature changes from 4 to 3 beats, then the tempo rises from 100 to 110 and the sound switches from bip to cowbell">
 
 Settings live in the URL (`?bpm=96&beats=3&sound=bois`), so a bookmark or a home
-screen shortcut can hold the settings for one song.
+screen shortcut can hold the settings for one song. Opened without settings in
+the URL, the app comes back to the last ones used.
 
-On a computer, the space bar starts and stops the metronome.
+On a computer, the space bar starts and stops the metronome, and the arrow keys
+change the tempo (by 5 with Shift). Page Up and Page Down also start and stop
+it, so a Bluetooth page-turner pedal keeps both hands on the instrument.
 
 ## Add it to the iPhone home screen (optional)
 

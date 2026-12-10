@@ -1,4 +1,4 @@
-import { MAX_BEATS, SOUNDS, beatGroups, clampBpm, clampBeats, clampSound, parseParams, scannerPosition, tapTempo } from './timing.js';
+import { MAX_BEATS, SOUNDS, beatGroups, stepBpm, clampBpm, clampBeats, clampSound, parseParams, scannerPosition, tapTempo } from './timing.js';
 
 const $ = (id) => document.getElementById(id);
 const SEGMENTS = 9;
@@ -6,7 +6,13 @@ const LOOKAHEAD_S = 0.1;
 const TICK_MS = 25;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-let { bpm, beats, sound } = parseParams(location.search);
+const SAVED = 'mon-tempo';
+// A home screen app may relaunch without the query string: fall back to the last settings used.
+function savedQuery() {
+  try { return localStorage.getItem(SAVED) || ''; } catch { return ''; }
+}
+let { bpm, beats, sound } = parseParams(location.search || savedQuery());
+let saveTimer;
 let ctx, noiseBuffer, timer, wakeLock;
 let running = false;
 let nextTime = 0, count = 0, bar = 0;
@@ -34,7 +40,15 @@ function render() {
     }));
     dots = [...$('dots').querySelectorAll('i')];
   }
-  history.replaceState(null, '', `?bpm=${bpm}&beats=${beats}&sound=${sound}`);
+  // Written once the value settles: Safari throttles replaceState called on every hold step.
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 300);
+}
+
+function save() {
+  const query = `?bpm=${bpm}&beats=${beats}&sound=${sound}`;
+  history.replaceState(null, '', query);
+  try { localStorage.setItem(SAVED, query); } catch {} // storage may be refused (private browsing): the URL still holds it
 }
 
 function paint(lit, beatInBar) {
@@ -165,7 +179,7 @@ const setBpm = (value) => {
 };
 
 $('toggle').addEventListener('click', toggle);
-// Hold − or + to keep stepping, by 5 after a second, so 60 → 180 needs no tapping marathon.
+// Hold − or + to keep stepping: by 1, then by 5 on multiples of 5, slow enough to release on target.
 function holdToStep(button, direction) {
   let timer;
   const release = () => clearTimeout(timer);
@@ -173,8 +187,9 @@ function holdToStep(button, direction) {
     if (e.button !== 0) return;
     let steps = 0;
     const step = () => {
-      setBpm(bpm + direction * (steps++ < 10 ? 1 : 5));
-      timer = setTimeout(step, steps === 1 ? 400 : 80);
+      const coarse = steps++ >= 10;
+      setBpm(stepBpm(bpm, direction, coarse));
+      timer = setTimeout(step, steps === 1 ? 400 : coarse ? 250 : 80);
     };
     step();
   });
@@ -203,7 +218,8 @@ $('tap').addEventListener('click', () => {
   const now = performance.now();
   if (now - taps.at(-1) > 2000) taps = [];
   taps = [...taps, now].slice(-5);
-  const tapped = tapTempo(taps);
+  // While playing, two stray brushes must not replace the tempo: ask for 4 taps.
+  const tapped = taps.length >= (running ? 4 : 2) && tapTempo(taps);
   if (tapped) {
     setBpm(tapped);
     $('announce').textContent = `${bpm} pulsations par minute`;
@@ -211,11 +227,17 @@ $('tap').addEventListener('click', () => {
 });
 // Space starts and stops wherever focus is, except in a select, where it opens the list.
 // Without this, Space after clicking + or "Taper le tempo" pressed that button again instead.
-const isToggleKey = (e) => e.code === 'Space' && e.target.tagName !== 'SELECT';
+// Bluetooth page-turner pedals send PageUp / PageDown (or arrows): hands stay on the instrument.
+const isToggleKey = (e) => ['Space', 'PageUp', 'PageDown'].includes(e.code) && e.target.tagName !== 'SELECT';
+const TEMPO_KEYS = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
 document.addEventListener('keydown', (e) => {
-  if (!isToggleKey(e)) return;
-  e.preventDefault();
-  if (!e.repeat) toggle();
+  if (isToggleKey(e)) {
+    e.preventDefault();
+    if (!e.repeat) toggle();
+  } else if (e.code in TEMPO_KEYS && !['INPUT', 'SELECT'].includes(e.target.tagName)) {
+    e.preventDefault();
+    setBpm(bpm + TEMPO_KEYS[e.code] * (e.shiftKey ? 5 : 1));
+  }
 });
 // Some browsers activate a focused button on keyup.
 document.addEventListener('keyup', (e) => isToggleKey(e) && e.preventDefault());

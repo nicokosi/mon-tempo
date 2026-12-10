@@ -1,6 +1,6 @@
 // Run with: node timing.test.mjs
 import assert from 'node:assert/strict';
-import { beatGroups, clampBpm, clampBeats, clampSound, parseParams, scannerPosition, tapTempo } from './timing.js';
+import { beatGroups, stepBpm, clampBpm, clampBeats, clampSound, parseParams, scannerPosition, tapTempo } from './timing.js';
 
 assert.equal(clampBpm(10), 30);
 assert.equal(clampBpm(999), 250);
@@ -26,6 +26,14 @@ assert.deepEqual(beatGroups(7), [4, 3]);
 assert.deepEqual(beatGroups(9), [3, 3, 3]);
 assert.deepEqual(beatGroups(12), [3, 3, 3, 3]);
 assert.deepEqual(beatGroups(11), [6, 5]);
+
+assert.equal(stepBpm(100, 1, false), 101);
+assert.equal(stepBpm(121, 1, true), 125);
+assert.equal(stepBpm(125, 1, true), 130);
+assert.equal(stepBpm(121, -1, true), 120);
+assert.equal(stepBpm(120, -1, true), 115);
+assert.equal(stepBpm(250, 1, true), 250);
+assert.equal(stepBpm(30, -1, true), 30);
 
 assert.equal(tapTempo([1000]), null);
 assert.equal(tapTempo([0, 500, 1000, 1500]), 120);

@@ -23,6 +23,10 @@ export function beatGroups(beats) {
   return [Math.ceil(beats / 2), Math.floor(beats / 2)];
 }
 
+// One step of − / + : by 1, or when held long enough by 5 landing on a multiple of 5.
+export const stepBpm = (bpm, direction, coarse) =>
+  clampBpm(!coarse ? bpm + direction : direction > 0 ? Math.floor(bpm / 5) * 5 + 5 : Math.ceil(bpm / 5) * 5 - 5);
+
 // taps: timestamps in ms, oldest first.
 export function tapTempo(taps) {
   if (taps.length < 2) return null;

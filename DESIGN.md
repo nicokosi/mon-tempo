@@ -176,8 +176,8 @@ Big, matte, for the thumb: flat fills, no border, no effect; you can press them 
 - **Shape:** gently rounded (14px).
 - **Start:** full width, 96px tall (72px on short screens), Scanner Red fill, Label White bold 28px label "Démarrer".
 - **Stop (running):** same size, switches to Control Grey with Label White text "Arrêter". The label alone carries the state (no `aria-pressed`, which made screen readers announce two contradictory states).
-- **Control ("Taper le tempo"):** Control Grey, at least 56px tall, body text.
-- **Step (− / +):** 64px wide, 56px tall, 28px symbol, with "Ralentir" / "Accélérer" accessible labels. Holding one keeps stepping: by 1 after 400ms, then by 5.
+- **Control ("Taper le tempo"):** Control Grey, at least 56px tall, body text. Two taps set the tempo when stopped; while playing it takes four, so a stray brush cannot change the tempo mid-practice.
+- **Step (− / +):** 64px wide, 56px tall, 28px symbol, with "Ralentir" / "Accélérer" accessible labels. Holding one keeps stepping: by 1 (first repeat after 400ms, then every 80ms), then after 10 steps by 5 every 250ms, landing on multiples of 5 so a round tempo is easy to stop on.
 - **Pressed:** brightens (`filter: brightness(1.4)`) while held; there is no hover style, since the main target is touch.
 - **Focus:** 3px Accent Amber outline, 2px offset, on keyboard focus only.
 
