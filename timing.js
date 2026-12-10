@@ -15,6 +15,14 @@ export function parseParams(search) {
 // The light sweeps one way per beat, so it reaches a side exactly on each click.
 export const scannerPosition = (count, phase) => (count % 2 === 0 ? phase : 1 - phase);
 
+// How the beat dots are grouped so a long bar can be counted at a glance:
+// 9 and 12 as 3×3 and 4×3 (9/8, 12/8), other bars over 6 split in two halves.
+export function beatGroups(beats) {
+  if (beats <= 6) return [beats];
+  if (beats % 3 === 0) return Array(beats / 3).fill(3);
+  return [Math.ceil(beats / 2), Math.floor(beats / 2)];
+}
+
 // taps: timestamps in ms, oldest first.
 export function tapTempo(taps) {
   if (taps.length < 2) return null;

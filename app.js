@@ -1,4 +1,4 @@
-import { MAX_BEATS, SOUNDS, clampBpm, clampBeats, clampSound, parseParams, scannerPosition, tapTempo } from './timing.js';
+import { MAX_BEATS, SOUNDS, beatGroups, clampBpm, clampBeats, clampSound, parseParams, scannerPosition, tapTempo } from './timing.js';
 
 const $ = (id) => document.getElementById(id);
 const SEGMENTS = 9;
@@ -12,6 +12,7 @@ let running = false;
 let nextTime = 0, count = 0, bar = 0;
 let queue = [];
 let taps = [];
+let dots = [];
 const levels = new Array(SEGMENTS).fill(0);
 
 const cells = Array.from({ length: SEGMENTS }, () => document.createElement('span'));
@@ -24,14 +25,22 @@ function render() {
   $('bpm-range').value = bpm;
   $('beats').value = beats;
   $('sound').value = sound;
-  $('dots').replaceChildren(...Array.from({ length: beats }, () => document.createElement('span')));
+  if (dots.length !== beats) {
+    $('dots').replaceChildren(...beatGroups(beats).map((size) => {
+      const group = document.createElement('span');
+      group.className = 'group-of-beats';
+      group.append(...Array.from({ length: size }, () => document.createElement('i')));
+      return group;
+    }));
+    dots = [...$('dots').querySelectorAll('i')];
+  }
   history.replaceState(null, '', `?bpm=${bpm}&beats=${beats}&sound=${sound}`);
 }
 
 function paint(lit, beatInBar) {
   levels.forEach((level, i) => (levels[i] = i === lit ? 1 : level * 0.8));
   cells.forEach((cell, i) => (cell.style.opacity = 0.1 + 0.9 * levels[i]));
-  [...$('dots').children].forEach((dot, i) => dot.classList.toggle('on', i === beatInBar));
+  dots.forEach((dot, i) => dot.classList.toggle('on', i === beatInBar));
   // Amber is the beat-one colour: the scanner, read from the corner of the eye, shows the downbeat too.
   $('scanner').classList.toggle('downbeat', beatInBar === 0);
 }

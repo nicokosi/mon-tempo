@@ -7,7 +7,7 @@ colors:
   pedal-black: "#0b0b0d"
   display-black: "#000000"
   control-grey: "#1c1c21"
-  unlit-grey: "#3a3a42"
+  unlit-grey: "#5e5e68"
   label-white: "#f2f2f2"
   muted-grey: "#8a8a92"
 typography:
@@ -73,7 +73,7 @@ components:
     backgroundColor: "{colors.display-black}"
     rounded: "{rounded.display}"
     padding: "8px"
-    height: "clamp(48px, 9vh, 80px)"
+    height: "clamp(48px, 18vh, 180px)"
 ---
 
 # Design System: Mon tempo
@@ -114,7 +114,7 @@ Near-black with two signal lights: red for the beat, amber for the first beat.
 - **Pedal Black** (`pedal-black`): the page background, the theme colour and the home screen splash.
 - **Display Black** (`display-black`): pure black behind the scanner, a recessed display window set into the pedal.
 - **Control Grey** (`control-grey`): every button and select at rest, the Stop state.
-- **Unlit Grey** (`unlit-grey`): unlit beat dots, light enough to count the bar from the music stand.
+- **Unlit Grey** (`unlit-grey`): unlit beat dots. It is 3:1 against Pedal Black, the minimum for a graphic that must be read, so the bar can be counted from the music stand.
 - **Label White** (`label-white`): all text and symbols.
 - **Muted Grey** (`muted-grey`): the "pulsations par minute" unit under the tempo, status messages, and the tempo number itself while the metronome runs, so only what beats stays at full light.
 
@@ -146,11 +146,11 @@ A single vertical column, `max-width: 480px`, centred, with 16px side padding an
 2. **Tempo:** the readout (24px above the controls), the tempo row (64px, slider, 64px) and Tap tempo at full width.
 3. **Bar and start:** beats and sound selects side by side, then Start/Stop, always last and in reach of the thumb.
 
-Inside a group, controls are 12px apart. On narrow screens the two selects stack (each needs 150px), and the beat dots shrink so 12 beats always fit on one line.
+Inside a group, controls are 12px apart. On narrow screens the two selects stack (each needs 150px), and the beat dots wrap or shrink so a full bar always fits (see Beat Dots).
 
 Spacing steps are 6px (inside the scanner), 12px (inside a group), 16px (page sides) and 24px (minimum between groups).
 
-**Short screens (under 700px tall, such as an iPhone SE):** what is read shrinks, touch targets do not. Groups are 16px apart with 8px inside, the page padding is 16px, the scanner is `clamp(32px, 7vh, 80px)`, the readout loses its margin, and Start/Stop is 72px tall. Controls stay at 56px.
+**Short screens (under 700px tall, such as an iPhone SE):** what is read shrinks, touch targets do not. Groups are 16px apart with 8px inside, the page padding is 16px, the scanner is `clamp(32px, 7vh, 80px)`, the beat dots stay on one line and shrink, the readout loses its margin, and Start/Stop is 72px tall. Controls stay at 56px.
 
 **Phone in landscape (under 500px tall):** two columns up to 900px wide. The beat group spans the full width at the top (scanner `clamp(40px, 14vh, 80px)`), the tempo group sits bottom left and the bar and start group bottom right, under the thumb. Side padding follows the notch (`safe-area-inset-left/right`).
 
@@ -186,13 +186,13 @@ Big, matte, for the thumb: flat fills, no border, no effect; you can press them 
 - **Range slider (tempo):** native slider, full width of its column, tinted with `accent-color` Scanner Red. Its box is 56px tall so the thin track is easy to grab. It is disabled (35% opacity) while the metronome runs, so a stray thumb cannot change the tempo mid-practice; − / + and Taper le tempo stay live for deliberate changes.
 
 ### Scanner (signature component)
-A recessed pure black window (8px radius, 8px padding) whose height follows the screen (`clamp(48px, 9vh, 80px)`, about 76px on an iPhone) so it reads from the music stand, holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. On the first beat of the bar the whole strip turns Accent Amber, so the downbeat reads from the corner of the eye without looking at the dots. With reduced motion, the light jumps from end to end instead of sweeping.
+A recessed pure black window (8px radius, 8px padding) whose height follows the screen (`clamp(48px, 18vh, 180px)`, about 150px on an iPhone) so it reads from the music stand, holding nine Scanner Red segments (3px radius, 6px apart). One segment is fully lit at a time and the others fade (each frame keeps 80% of the previous level), so the light leaves a trail as it sweeps one way per beat, reaching an end exactly on each click. Unlit segments stay at 10% opacity, so the strip is always visible. On the first beat of the bar the whole strip turns Accent Amber, so the downbeat reads from the corner of the eye without looking at the dots. With reduced motion, the light jumps from end to end instead of sweeping.
 
 ### Status Line
 When the metronome stops on its own (the page went to the background), "Arrêté (app en arrière-plan)" replaces "pulsations par minute" under the tempo, in the same Muted Grey, until the next start. It takes the unit's place so it adds no height and Start/Stop stays on screen; screen readers announce it (`role="status"`).
 
 ### Beat Dots
-One circle per beat, sized with the screen height (`clamp(24px, 4.5vh, 40px)`, about 38px on an iPhone), 12px apart (down to 6px on narrow screens, where the dots also shrink so 12 beats fit on one line), centred under the scanner. Unlit dots are Unlit Grey; the current beat lights Scanner Red. The first dot is always ringed in Accent Amber (2px outline, 2px offset) and lights amber.
+One circle per beat, sized with the screen (`clamp(20px, min(6.5vh, (100vw - 32px) / 8), 56px)`, about 45px on an iPhone), centred under the scanner. Dots come in groups so a long bar can be counted at a glance: up to 6 beats form one group, 9 and 12 form groups of 3 (9/8, 12/8), and other bars over 6 split in two halves. Dots in a group are 6 to 12px apart, groups 14 to 24px apart, and a group wraps to the next line as a whole, so 12 beats read as two lines of 3+3. On short screens the dots stay on one line and shrink instead. Unlit dots are Unlit Grey; the current beat lights Scanner Red. The first dot is always ringed in Accent Amber (2px outline, 2px offset) and lights amber.
 
 ## Do's and Don'ts
 
