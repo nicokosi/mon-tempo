@@ -75,6 +75,7 @@
     .row button { font-size: 28px; }
     input[type=range] { width: 100%; accent-color: var(--kitt); }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #sound { grid-column: 1 / -1; }
     select {
       background: var(--surface);
       border: 0;
@@ -111,6 +112,7 @@
   <div class="row2">
     <select id="beats" aria-label="Temps par mesure"></select>
     <button id="tap">Tap tempo</button>
+    <select id="sound" aria-label="Son"></select>
   </div>
 
   <button id="toggle" aria-pressed="false">Start</button>

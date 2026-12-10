@@ -2,13 +2,14 @@
 
 A metronome that runs in the browser, on a phone or a computer: time
 signature (1 to 12 beats), tempo (30 to 250 BPM), accented first beat, tap
-tempo and a K2000-style scanner light. No install, no account, no store.
+tempo, four synthesised sounds (bip, wood block, cowbell, hi-hat) and a
+K2000-style scanner light. No install, no account, no store.
 
 **[Open the app](https://nicokosi.github.io/mon-tempo/)**
 
 <img src="docs/apercu.gif" width="280" alt="Preview: the red scanner sweeps on every beat, the signature changes from 4 to 3 beats, then the tempo rises from 100 to 110">
 
-Settings live in the URL (`?bpm=96&beats=3`), so a bookmark or a home
+Settings live in the URL (`?bpm=96&beats=3&sound=bois`), so a bookmark or a home
 screen shortcut can hold the settings for one song.
 
 On a computer, the space bar starts and stops the metronome.
